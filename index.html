@@ -8,42 +8,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0a0c0f;
-    --surface: #111318;
-    --surface2: #181b22;
-    --border: rgba(255,255,255,0.07);
-    --gold: #c9a96e;
-    --gold-light: #e8cfa0;
-    --blue: #4a9eff;
-    --green: #3ecf8e;
-    --red: #ff6b6b;
-    --text: #e8e4dc;
-    --muted: #6b7280;
-    --phase1: #4a9eff;
-    --phase2: #c9a96e;
-    --phase3: #3ecf8e;
+    --bg: #f8f7f5;
+    --surface: #ffffff;
+    --surface2: #f2f0ed;
+    --border: rgba(0,0,0,0.08);
+    --gold: #a07840;
+    --gold-light: #7a5c2e;
+    --blue: #1a6fd4;
+    --green: #1a8c5c;
+    --red: #c0392b;
+    --text: #1a1a1a;
+    --muted: #666666;
+    --phase1: #1a6fd4;
+    --phase2: #a07840;
+    --phase3: #1a8c5c;
   }
 
 - { margin: 0; padding: 0; box-sizing: border-box; }
 
+html {
+background: #f8f7f5;
+}
+
 body {
-background: var(–bg);
+background: #f8f7f5;
 color: var(–text);
 font-family: ‘DM Sans’, sans-serif;
 font-weight: 300;
 min-height: 100vh;
 overflow-x: hidden;
-}
-
-/* Grain overlay */
-body::before {
-content: ‘’;
-position: fixed;
-inset: 0;
-background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 256 256’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘noise’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23noise)’ opacity=‘0.03’/%3E%3C/svg%3E”);
-pointer-events: none;
-z-index: 1000;
-opacity: 0.4;
 }
 
 .container {
@@ -73,11 +66,10 @@ margin-bottom: 16px;
 font-family: ‘Cormorant Garamond’, serif;
 font-size: clamp(36px, 6vw, 58px);
 font-weight: 600;
-color: #f5f0e8;
+color: #1a1a1a;
 line-height: 1.15;
 margin-bottom: 16px;
 letter-spacing: -0.01em;
-text-shadow: 0 2px 20px rgba(0,0,0,0.5);
 }
 
 .header p {
@@ -191,10 +183,10 @@ margin-top: 8px;
 font-weight: 500;
 }
 
-.tag-blue { background: rgba(74,158,255,0.15); color: var(–blue); }
-.tag-gold { background: rgba(201,169,110,0.15); color: var(–gold); }
-.tag-green { background: rgba(62,207,142,0.15); color: var(–green); }
-.tag-red { background: rgba(255,107,107,0.12); color: var(–red); }
+.tag-blue { background: rgba(26,111,212,0.1); color: #1a6fd4; }
+.tag-gold { background: rgba(160,120,64,0.1); color: #7a5c2e; }
+.tag-green { background: rgba(26,140,92,0.1); color: #1a8c5c; }
+.tag-red { background: rgba(192,57,43,0.1); color: #c0392b; }
 
 /* Arrow */
 .arrow {
@@ -225,21 +217,25 @@ margin: 0 auto;
 
 /* Central AI node */
 .node-ai {
-background: linear-gradient(135deg, #0f1520, #141a28);
-border-color: rgba(74,158,255,0.3);
+background: linear-gradient(135deg, #1a2a4a, #1e3560);
+border-color: rgba(74,158,255,0.4);
 grid-column: 1 / -1;
 }
 
 .node-ai:hover {
-border-color: var(–blue);
-box-shadow: 0 0 40px rgba(74,158,255,0.1);
+border-color: #4a9eff;
+box-shadow: 0 0 40px rgba(74,158,255,0.15);
 }
 
 .node-ai .node-title {
 font-family: ‘Cormorant Garamond’, serif;
 font-size: 17px;
 font-weight: 600;
-color: var(–blue);
+color: #7dc4ff;
+}
+
+.node-ai .node-desc {
+color: #b0c8e8;
 }
 
 .ai-grid {
@@ -250,8 +246,8 @@ margin-top: 12px;
 }
 
 .ai-feat {
-background: rgba(74,158,255,0.06);
-border: 1px solid rgba(74,158,255,0.12);
+background: rgba(255,255,255,0.08);
+border: 1px solid rgba(255,255,255,0.12);
 border-radius: 8px;
 padding: 10px 12px;
 }
@@ -259,21 +255,21 @@ padding: 10px 12px;
 .ai-feat-title {
 font-size: 11px;
 font-weight: 500;
-color: var(–blue);
+color: #7dc4ff;
 margin-bottom: 3px;
 }
 
 .ai-feat-desc {
 font-size: 10px;
-color: var(–muted);
+color: #9ab8d8;
 line-height: 1.5;
 }
 
 /* Detail panel */
 .detail-panel {
 display: none;
-background: var(–surface2);
-border: 1px solid rgba(201,169,110,0.2);
+background: #f0ede8;
+border: 1px solid rgba(160,120,64,0.2);
 border-radius: 12px;
 padding: 20px;
 margin-top: 8px;
@@ -288,13 +284,13 @@ display: block;
 .detail-panel h4 {
 font-size: 13px;
 font-weight: 500;
-color: var(–gold-light);
+color: #7a5c2e;
 margin-bottom: 8px;
 }
 
 .detail-panel p {
 font-size: 12px;
-color: var(–muted);
+color: #444;
 line-height: 1.7;
 }
 
@@ -305,7 +301,7 @@ margin-top: 8px;
 
 .detail-panel ul li {
 font-size: 12px;
-color: var(–muted);
+color: #444;
 padding: 3px 0;
 padding-left: 16px;
 position: relative;
@@ -374,9 +370,9 @@ min-width: 32px;
 .phase-2:hover, .phase-2.open { border-color: rgba(201,169,110,0.4); }
 .phase-3:hover, .phase-3.open { border-color: rgba(62,207,142,0.4); }
 
-.phase-1 .phase-header { background: linear-gradient(135deg, #0f1520, var(–surface)); }
-.phase-2 .phase-header { background: linear-gradient(135deg, #15120a, var(–surface)); }
-.phase-3 .phase-header { background: linear-gradient(135deg, #0a1510, var(–surface)); }
+.phase-1 .phase-header { background: linear-gradient(135deg, #edf4ff, var(–surface)); }
+.phase-2 .phase-header { background: linear-gradient(135deg, #fdf6ec, var(–surface)); }
+.phase-3 .phase-header { background: linear-gradient(135deg, #edfaf4, var(–surface)); }
 
 .phase-info { flex: 1; }
 
@@ -488,9 +484,9 @@ font-size: 12px;
 line-height: 1.6;
 }
 
-.phase-1 .phase-result { background: rgba(74,158,255,0.08); color: #a8d4ff; border: 1px solid rgba(74,158,255,0.15); }
-.phase-2 .phase-result { background: rgba(201,169,110,0.08); color: #e8cfa0; border: 1px solid rgba(201,169,110,0.15); }
-.phase-3 .phase-result { background: rgba(62,207,142,0.08); color: #9ef0ca; border: 1px solid rgba(62,207,142,0.15); }
+.phase-1 .phase-result { background: rgba(26,111,212,0.06); color: #1a4a8a; border: 1px solid rgba(26,111,212,0.15); }
+.phase-2 .phase-result { background: rgba(160,120,64,0.06); color: #5a3e1a; border: 1px solid rgba(160,120,64,0.15); }
+.phase-3 .phase-result { background: rgba(26,140,92,0.06); color: #0e4a30; border: 1px solid rgba(26,140,92,0.15); }
 
 /* ===================== */
 /* PLATFORM OPTION       */
@@ -874,10 +870,6 @@ to { opacity: 1; }
         <div class="phase-title">Réactivité & Réponse automatique</div>
         <div class="phase-subtitle">Ne plus jamais rater une demande entrante</div>
       </div>
-      <div class="phase-price">
-        <div class="phase-price-label">À partir de</div>
-        <div class="phase-price-value">1 500€</div>
-      </div>
       <div class="phase-toggle">↓</div>
     </div>
     <div class="phase-body">
@@ -918,10 +910,6 @@ to { opacity: 1; }
         <div class="phase-title">Relances & Fidélisation</div>
         <div class="phase-subtitle">Récupérer les clientes qui ne reviennent plus</div>
       </div>
-      <div class="phase-price">
-        <div class="phase-price-label">Extension</div>
-        <div class="phase-price-value">+800€</div>
-      </div>
       <div class="phase-toggle">↓</div>
     </div>
     <div class="phase-body">
@@ -961,10 +949,6 @@ to { opacity: 1; }
         <div class="phase-timing">Mois 2–3 · Intelligence</div>
         <div class="phase-title">Analyse & Optimisation continue</div>
         <div class="phase-subtitle">L'infra s'améliore avec le temps</div>
-      </div>
-      <div class="phase-price">
-        <div class="phase-price-label">Maintenance</div>
-        <div class="phase-price-value">200€/mois</div>
       </div>
       <div class="phase-toggle">↓</div>
     </div>
