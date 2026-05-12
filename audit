@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Écosystème IA — Dermo Laser Montpellier</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c0f;
+    --surface: #111318;
+    --surface2: #181b22;
+    --border: rgba(255,255,255,0.07);
+    --gold: #c9a96e;
+    --gold-light: #e8cfa0;
+    --blue: #4a9eff;
+    --green: #3ecf8e;
+    --red: #ff6b6b;
+    --text: #e8e4dc;
+    --muted: #6b7280;
+    --phase1: #4a9eff;
+    --phase2: #c9a96e;
+    --phase3: #3ecf8e;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+background: var(–bg);
+color: var(–text);
+font-family: ‘DM Sans’, sans-serif;
+font-weight: 300;
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* Grain overlay */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 256 256’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘noise’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23noise)’ opacity=‘0.03’/%3E%3C/svg%3E”);
+pointer-events: none;
+z-index: 1000;
+opacity: 0.4;
+}
+
+.container {
+max-width: 900px;
+margin: 0 auto;
+padding: 48px 24px 80px;
+}
+
+/* Header */
+.header {
+text-align: center;
+margin-bottom: 64px;
+opacity: 0;
+animation: fadeUp 0.8s ease forwards;
+}
+
+.header-label {
+font-family: ‘DM Sans’, sans-serif;
+font-size: 11px;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 16px;
+}
+
+.header h1 {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(36px, 6vw, 58px);
+font-weight: 600;
+color: #0a0c0f;
+line-height: 1.15;
+margin-bottom: 16px;
+letter-spacing: -0.01em;
+}
+
+.header p {
+font-size: 14px;
+color: var(–muted);
+max-width: 500px;
+margin: 0 auto;
+line-height: 1.6;
+}
+
+/* Section titles */
+.section-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 22px;
+font-weight: 400;
+color: var(–gold-light);
+margin-bottom: 8px;
+}
+
+.section-sub {
+font-size: 13px;
+color: var(–muted);
+margin-bottom: 32px;
+}
+
+/* ===================== */
+/* FLOW SECTION          */
+/* ===================== */
+
+.flow-section {
+margin-bottom: 72px;
+opacity: 0;
+animation: fadeUp 0.8s ease 0.2s forwards;
+}
+
+.flow-grid {
+display: grid;
+gap: 2px;
+}
+
+/* Row */
+.flow-row {
+display: grid;
+grid-template-columns: 1fr 48px 1fr 48px 1fr;
+align-items: center;
+gap: 0;
+margin-bottom: 2px;
+}
+
+.flow-row.single {
+grid-template-columns: 1fr;
+}
+
+/* Node */
+.node {
+background: var(–surface);
+border: 1px solid var(–border);
+border-radius: 12px;
+padding: 18px 20px;
+cursor: pointer;
+transition: all 0.25s ease;
+position: relative;
+overflow: hidden;
+}
+
+.node::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: linear-gradient(135deg, transparent 60%, rgba(255,255,255,0.02));
+pointer-events: none;
+}
+
+.node:hover {
+border-color: rgba(201, 169, 110, 0.3);
+transform: translateY(-2px);
+box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.node.active {
+border-color: var(–gold);
+background: var(–surface2);
+}
+
+.node-icon {
+font-size: 20px;
+margin-bottom: 8px;
+display: block;
+}
+
+.node-title {
+font-size: 13px;
+font-weight: 500;
+color: var(–text);
+margin-bottom: 4px;
+}
+
+.node-desc {
+font-size: 11px;
+color: var(–muted);
+line-height: 1.5;
+}
+
+.node-tag {
+display: inline-block;
+font-size: 10px;
+letter-spacing: 0.08em;
+padding: 2px 8px;
+border-radius: 20px;
+margin-top: 8px;
+font-weight: 500;
+}
+
+.tag-blue { background: rgba(74,158,255,0.15); color: var(–blue); }
+.tag-gold { background: rgba(201,169,110,0.15); color: var(–gold); }
+.tag-green { background: rgba(62,207,142,0.15); color: var(–green); }
+.tag-red { background: rgba(255,107,107,0.12); color: var(–red); }
+
+/* Arrow */
+.arrow {
+display: flex;
+align-items: center;
+justify-content: center;
+color: var(–muted);
+font-size: 18px;
+}
+
+/* Connector between rows */
+.flow-connector {
+display: flex;
+align-items: center;
+justify-content: center;
+height: 32px;
+color: var(–muted);
+font-size: 14px;
+gap: 8px;
+}
+
+.flow-connector-line {
+width: 1px;
+height: 32px;
+background: linear-gradient(to bottom, var(–border), rgba(201,169,110,0.2), var(–border));
+margin: 0 auto;
+}
+
+/* Central AI node */
+.node-ai {
+background: linear-gradient(135deg, #0f1520, #141a28);
+border-color: rgba(74,158,255,0.3);
+grid-column: 1 / -1;
+}
+
+.node-ai:hover {
+border-color: var(–blue);
+box-shadow: 0 0 40px rgba(74,158,255,0.1);
+}
+
+.node-ai .node-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 17px;
+font-weight: 600;
+color: var(–blue);
+}
+
+.ai-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 12px;
+margin-top: 12px;
+}
+
+.ai-feat {
+background: rgba(74,158,255,0.06);
+border: 1px solid rgba(74,158,255,0.12);
+border-radius: 8px;
+padding: 10px 12px;
+}
+
+.ai-feat-title {
+font-size: 11px;
+font-weight: 500;
+color: var(–blue);
+margin-bottom: 3px;
+}
+
+.ai-feat-desc {
+font-size: 10px;
+color: var(–muted);
+line-height: 1.5;
+}
+
+/* Detail panel */
+.detail-panel {
+display: none;
+background: var(–surface2);
+border: 1px solid rgba(201,169,110,0.2);
+border-radius: 12px;
+padding: 20px;
+margin-top: 8px;
+grid-column: 1 / -1;
+animation: fadeIn 0.2s ease;
+}
+
+.detail-panel.visible {
+display: block;
+}
+
+.detail-panel h4 {
+font-size: 13px;
+font-weight: 500;
+color: var(–gold-light);
+margin-bottom: 8px;
+}
+
+.detail-panel p {
+font-size: 12px;
+color: var(–muted);
+line-height: 1.7;
+}
+
+.detail-panel ul {
+list-style: none;
+margin-top: 8px;
+}
+
+.detail-panel ul li {
+font-size: 12px;
+color: var(–muted);
+padding: 3px 0;
+padding-left: 16px;
+position: relative;
+}
+
+.detail-panel ul li::before {
+content: ‘→’;
+position: absolute;
+left: 0;
+color: var(–gold);
+}
+
+/* ===================== */
+/* ROADMAP               */
+/* ===================== */
+
+.roadmap-section {
+opacity: 0;
+animation: fadeUp 0.8s ease 0.4s forwards;
+}
+
+.phases {
+display: grid;
+gap: 16px;
+}
+
+.phase {
+border: 1px solid var(–border);
+border-radius: 16px;
+overflow: hidden;
+cursor: pointer;
+transition: all 0.3s ease;
+}
+
+.phase:hover {
+transform: translateY(-2px);
+box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+
+.phase-header {
+display: flex;
+align-items: center;
+gap: 16px;
+padding: 20px 24px;
+background: var(–surface);
+}
+
+.phase-num {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 32px;
+font-weight: 300;
+line-height: 1;
+opacity: 0.4;
+min-width: 32px;
+}
+
+.phase-1 .phase-num { color: var(–phase1); }
+.phase-2 .phase-num { color: var(–phase2); }
+.phase-3 .phase-num { color: var(–phase3); }
+
+.phase-1 { border-color: rgba(74,158,255,0.15); }
+.phase-2 { border-color: rgba(201,169,110,0.15); }
+.phase-3 { border-color: rgba(62,207,142,0.15); }
+
+.phase-1:hover, .phase-1.open { border-color: rgba(74,158,255,0.4); }
+.phase-2:hover, .phase-2.open { border-color: rgba(201,169,110,0.4); }
+.phase-3:hover, .phase-3.open { border-color: rgba(62,207,142,0.4); }
+
+.phase-1 .phase-header { background: linear-gradient(135deg, #0f1520, var(–surface)); }
+.phase-2 .phase-header { background: linear-gradient(135deg, #15120a, var(–surface)); }
+.phase-3 .phase-header { background: linear-gradient(135deg, #0a1510, var(–surface)); }
+
+.phase-info { flex: 1; }
+
+.phase-timing {
+font-size: 10px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+margin-bottom: 4px;
+}
+
+.phase-1 .phase-timing { color: var(–phase1); }
+.phase-2 .phase-timing { color: var(–phase2); }
+.phase-3 .phase-timing { color: var(–phase3); }
+
+.phase-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 20px;
+font-weight: 400;
+color: var(–text);
+margin-bottom: 4px;
+}
+
+.phase-subtitle {
+font-size: 12px;
+color: var(–muted);
+}
+
+.phase-price {
+text-align: right;
+}
+
+.phase-price-label {
+font-size: 10px;
+color: var(–muted);
+margin-bottom: 2px;
+}
+
+.phase-price-value {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 22px;
+font-weight: 600;
+}
+
+.phase-1 .phase-price-value { color: var(–phase1); }
+.phase-2 .phase-price-value { color: var(–phase2); }
+.phase-3 .phase-price-value { color: var(–phase3); }
+
+.phase-toggle {
+font-size: 18px;
+color: var(–muted);
+transition: transform 0.3s ease;
+margin-left: 8px;
+}
+
+.phase.open .phase-toggle {
+transform: rotate(180deg);
+}
+
+.phase-body {
+display: none;
+padding: 0 24px 24px;
+background: var(–surface);
+border-top: 1px solid var(–border);
+}
+
+.phase.open .phase-body {
+display: block;
+animation: fadeIn 0.25s ease;
+}
+
+.phase-items {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 10px;
+padding-top: 20px;
+}
+
+.phase-item {
+background: var(–bg);
+border: 1px solid var(–border);
+border-radius: 10px;
+padding: 14px 16px;
+}
+
+.phase-item-icon {
+font-size: 16px;
+margin-bottom: 6px;
+display: block;
+}
+
+.phase-item-title {
+font-size: 12px;
+font-weight: 500;
+color: var(–text);
+margin-bottom: 4px;
+}
+
+.phase-item-desc {
+font-size: 11px;
+color: var(–muted);
+line-height: 1.5;
+}
+
+.phase-result {
+margin-top: 16px;
+padding: 14px 16px;
+border-radius: 10px;
+font-size: 12px;
+line-height: 1.6;
+}
+
+.phase-1 .phase-result { background: rgba(74,158,255,0.08); color: #a8d4ff; border: 1px solid rgba(74,158,255,0.15); }
+.phase-2 .phase-result { background: rgba(201,169,110,0.08); color: #e8cfa0; border: 1px solid rgba(201,169,110,0.15); }
+.phase-3 .phase-result { background: rgba(62,207,142,0.08); color: #9ef0ca; border: 1px solid rgba(62,207,142,0.15); }
+
+/* ===================== */
+/* PLATFORM OPTION       */
+/* ===================== */
+
+.platform-section {
+margin-top: 48px;
+opacity: 0;
+animation: fadeUp 0.8s ease 0.6s forwards;
+}
+
+.platform-card {
+background: var(–surface);
+border: 1px dashed rgba(62,207,142,0.25);
+border-radius: 16px;
+padding: 28px;
+position: relative;
+overflow: hidden;
+}
+
+.platform-card::before {
+content: ‘’;
+position: absolute;
+top: 0; right: 0;
+width: 200px; height: 200px;
+background: radial-gradient(circle, rgba(62,207,142,0.04) 0%, transparent 70%);
+pointer-events: none;
+}
+
+.platform-badge {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+font-size: 10px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(–green);
+background: rgba(62,207,142,0.1);
+border: 1px solid rgba(62,207,142,0.2);
+border-radius: 20px;
+padding: 4px 12px;
+margin-bottom: 16px;
+}
+
+.platform-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 22px;
+font-weight: 400;
+color: var(–text);
+margin-bottom: 8px;
+}
+
+.platform-desc {
+font-size: 13px;
+color: var(–muted);
+line-height: 1.7;
+margin-bottom: 20px;
+max-width: 600px;
+}
+
+.platform-features {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 10px;
+}
+
+.platform-feat {
+display: flex;
+align-items: flex-start;
+gap: 10px;
+font-size: 12px;
+color: var(–muted);
+line-height: 1.5;
+}
+
+.platform-feat span:first-child {
+color: var(–green);
+font-size: 14px;
+flex-shrink: 0;
+margin-top: 1px;
+}
+
+.platform-price {
+margin-top: 20px;
+padding-top: 20px;
+border-top: 1px solid var(–border);
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+
+.platform-price-label {
+font-size: 12px;
+color: var(–muted);
+}
+
+.platform-price-value {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 24px;
+font-weight: 600;
+color: var(–green);
+}
+
+/* ===================== */
+/* CTA                   */
+/* ===================== */
+
+.cta-section {
+margin-top: 56px;
+text-align: center;
+opacity: 0;
+animation: fadeUp 0.8s ease 0.8s forwards;
+}
+
+.cta-text {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 26px;
+font-weight: 300;
+color: var(–text);
+margin-bottom: 8px;
+}
+
+.cta-sub {
+font-size: 13px;
+color: var(–muted);
+margin-bottom: 28px;
+}
+
+.cta-btn {
+display: inline-block;
+background: linear-gradient(135deg, #c9a96e, #e8cfa0);
+color: #0a0c0f;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 13px;
+font-weight: 500;
+letter-spacing: 0.05em;
+padding: 14px 32px;
+border-radius: 8px;
+text-decoration: none;
+transition: all 0.25s ease;
+box-shadow: 0 4px 24px rgba(201,169,110,0.2);
+}
+
+.cta-btn:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 40px rgba(201,169,110,0.35);
+}
+
+.footer-note {
+margin-top: 48px;
+text-align: center;
+font-size: 11px;
+color: rgba(107,114,128,0.5);
+}
+
+/* ===================== */
+/* ANIMATIONS            */
+/* ===================== */
+
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(24px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+.flow-row { grid-template-columns: 1fr 32px 1fr; }
+.flow-row .node:nth-child(5),
+.flow-row .arrow:nth-child(4) { display: none; }
+.ai-grid { grid-template-columns: 1fr 1fr; }
+.phase-items { grid-template-columns: 1fr; }
+.platform-features { grid-template-columns: 1fr; }
+.phase-price { display: none; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+
+  <div class="header">
+    <div class="header-label">Préparé par Robin · Consultant IA</div>
+    <h1>Votre écosystème IA<br>Dermo Laser Montpellier</h1>
+    <p>Une vision complète de ce que l'on peut mettre en place ensemble — étape par étape, selon vos priorités.</p>
+  </div>
+
+  <!-- ===== FLOW ===== -->
+
+  <div class="flow-section">
+    <div class="section-title">Comment ça fonctionne</div>
+    <div class="section-sub">Cliquez sur chaque bloc pour voir le détail</div>
+
+```
+<div class="flow-grid">
+
+  <!-- Row 1: Entrées -->
+  <div class="flow-row">
+    <div class="node" onclick="toggleDetail('d-instagram')">
+      <span class="node-icon">📱</span>
+      <div class="node-title">Instagram · WhatsApp · Email</div>
+      <div class="node-desc">Demandes de RDV, questions sur les soins, tarifs — tous canaux</div>
+      <span class="node-tag tag-red">Flux principal</span>
+    </div>
+    <div class="arrow">→</div>
+    <div class="node" onclick="toggleDetail('d-tel')">
+      <span class="node-icon">📞</span>
+      <div class="node-title">Appels & Messages</div>
+      <div class="node-desc">Appels manqués, SMS entrants, demandes WhatsApp</div>
+      <span class="node-tag tag-red">Flux secondaire</span>
+    </div>
+    <div class="arrow">→</div>
+    <div class="node" onclick="toggleDetail('d-web')">
+      <span class="node-icon">🌐</span>
+      <div class="node-title">Site Web</div>
+      <div class="node-desc">Formulaires de contact, demandes de devis</div>
+      <span class="node-tag tag-red">Flux entrant</span>
+    </div>
+  </div>
+
+  <!-- Detail panels row 1 -->
+  <div id="d-instagram" class="detail-panel">
+    <h4>Instagram · WhatsApp · Email — Ce qu'on automatise</h4>
+    <p>Un agent IA répond instantanément aux messages sur tous vos canaux, 24h/24. Il répond aux questions fréquentes (tarifs, disponibilités, protocoles), qualifie la demande, et oriente vers la prise de RDV.</p>
+    <ul>
+      <li>Instagram DM, WhatsApp et email traités au même endroit</li>
+      <li>Réponse en moins de 2 minutes, même le soir et le week-end</li>
+      <li>Zéro question sans réponse, zéro prospect perdu faute de réactivité</li>
+      <li>Les assistantes ne traitent que les cas complexes</li>
+    </ul>
+  </div>
+  <div id="d-tel" class="detail-panel">
+    <h4>Appels manqués — Ce qu'on automatise</h4>
+    <p>Quand un appel est manqué, un SMS automatique est envoyé avec un lien de prise de RDV en ligne. Les relances de RDV non confirmés partent automatiquement.</p>
+    <ul>
+      <li>Aucun appel manqué ne reste sans suite</li>
+      <li>Rappel automatique J+1 si pas de RDV pris</li>
+      <li>Notification à l'équipe pour les cas urgents</li>
+    </ul>
+  </div>
+  <div id="d-web" class="detail-panel">
+    <h4>Site Web — Ce qu'on connecte</h4>
+    <p>Les formulaires du site alimentent directement la base de données. Un agent IA peut être intégré en widget sur le site pour répondre aux visiteurs en temps réel.</p>
+    <ul>
+      <li>Toutes les demandes centralisées au même endroit</li>
+      <li>Pas de mail qui se perd dans la boîte</li>
+      <li>Option chatbot visible sur chaque page du site</li>
+    </ul>
+  </div>
+
+  <!-- Connector -->
+  <div style="display:flex; justify-content:center; padding: 8px 0;">
+    <div class="flow-connector-line"></div>
+  </div>
+
+  <!-- Row 2: AI Central -->
+  <div class="flow-row single">
+    <div class="node node-ai" onclick="toggleDetail('d-ai')">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+        <span style="font-size:24px;">🤖</span>
+        <div>
+          <div class="node-title">Agent IA Central</div>
+          <div class="node-desc">Votre assistant intelligent — répond, qualifie, relance, analyse</div>
+        </div>
+        <span class="node-tag tag-blue" style="margin-left:auto; margin-top:0;">Cœur du système</span>
+      </div>
+      <div class="ai-grid">
+        <div class="ai-feat">
+          <div class="ai-feat-title">Réponse instantanée</div>
+          <div class="ai-feat-desc">Questions soins, tarifs, disponibilités — répondu en 2 min max</div>
+        </div>
+        <div class="ai-feat">
+          <div class="ai-feat-title">Prise de RDV</div>
+          <div class="ai-feat-desc">Guide la cliente jusqu'à la confirmation du rendez-vous</div>
+        </div>
+        <div class="ai-feat">
+          <div class="ai-feat-title">Relance intelligente</div>
+          <div class="ai-feat-desc">Rappelle les clientes inactives au bon moment, avec le bon message</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="d-ai" class="detail-panel">
+    <h4>L'agent IA — Comment il fonctionne concrètement</h4>
+    <p>C'est un assistant entraîné spécifiquement sur Dermo Laser Montpellier. Il connaît vos soins, vos tarifs, vos protocoles, votre ton. Il ne dit jamais quelque chose d'inexact et sait quand passer la main à l'équipe.</p>
+    <ul>
+      <li>Personnalisé à votre centre : nom, soins, tarifs, FAQ spécifique</li>
+      <li>Définit lui-même quand une demande nécessite un humain</li>
+      <li>Enregistre chaque échange pour analyse ultérieure</li>
+      <li>Stack : ManyChat + n8n + Claude API</li>
+    </ul>
+  </div>
+
+  <!-- Connector -->
+  <div style="display:flex; justify-content:center; padding: 8px 0;">
+    <div class="flow-connector-line"></div>
+  </div>
+
+  <!-- Row 3: Outputs -->
+  <div class="flow-row">
+    <div class="node" onclick="toggleDetail('d-rdv')">
+      <span class="node-icon">📅</span>
+      <div class="node-title">RDV Confirmés</div>
+      <div class="node-desc">Nouveaux patients, confirmations, rappels automatiques</div>
+      <span class="node-tag tag-green">Output clé</span>
+    </div>
+    <div class="arrow">→</div>
+    <div class="node" onclick="toggleDetail('d-retention')">
+      <span class="node-icon">🔁</span>
+      <div class="node-title">Rétention Clientes</div>
+      <div class="node-desc">Relances personnalisées, offres de rappel, suivi protocole</div>
+      <span class="node-tag tag-gold">Revenu récupéré</span>
+    </div>
+    <div class="arrow">→</div>
+    <div class="node" onclick="toggleDetail('d-dashboard')">
+      <span class="node-icon">📊</span>
+      <div class="node-title">Dashboard</div>
+      <div class="node-desc">Suivi en temps réel : RDV, clientes actives, relances en cours</div>
+      <span class="node-tag tag-blue">Vision globale</span>
+    </div>
+  </div>
+
+  <!-- Detail panels row 3 -->
+  <div id="d-rdv" class="detail-panel">
+    <h4>RDV Confirmés — Ce que ça change</h4>
+    <p>Chaque demande entrante est traitée et transformée en RDV sans que l'équipe intervienne. Les rappels 24h avant partent automatiquement, réduisant les no-shows.</p>
+    <ul>
+      <li>Confirmation automatique par SMS/message</li>
+      <li>Rappel J-1 automatique avec option annulation/report</li>
+      <li>Aucune demande ne tombe à l'eau faute de réponse rapide</li>
+    </ul>
+  </div>
+  <div id="d-retention" class="detail-panel">
+    <h4>Rétention — Récupérer les clientes perdues</h4>
+    <p>Toutes les clientes qui n'ont pas repris RDV depuis X semaines reçoivent un message personnalisé au bon moment. Pas un message générique — un message qui tient compte de leur dernier soin.</p>
+    <ul>
+      <li>Scénario type : "Votre dernière séance Hydrafacial remonte à 6 semaines — prêtes pour la suivante ?"</li>
+      <li>Relance douce J+30, rappel J+60, offre fidélité J+90</li>
+      <li>Estimé : récupérer 30-40% des clientes inactives</li>
+    </ul>
+  </div>
+  <div id="d-dashboard" class="detail-panel">
+    <h4>Dashboard — Pilotez sans chercher l'info</h4>
+    <p>Un tableau de bord simple, accessible depuis n'importe quel écran. Vous voyez en un coup d'œil les RDV du jour, les clientes à relancer, et les performances de la semaine.</p>
+    <ul>
+      <li>Nouveaux contacts cette semaine</li>
+      <li>RDV confirmés vs annulés</li>
+      <li>Clientes inactives depuis +30 jours</li>
+      <li>Résumé des conversations IA</li>
+    </ul>
+  </div>
+
+</div>
+```
+
+  </div>
+
+  <!-- ===== ROADMAP ===== -->
+
+  <div class="roadmap-section">
+    <div class="section-title">Par où on commence</div>
+    <div class="section-sub">Trois phases progressives — vous choisissez jusqu'où aller</div>
+
+```
+<div class="phases">
+
+  <!-- Phase 1 -->
+  <div class="phase phase-1" onclick="togglePhase(this)">
+    <div class="phase-header">
+      <div class="phase-num">01</div>
+      <div class="phase-info">
+        <div class="phase-timing">Semaines 1–2 · Quick win</div>
+        <div class="phase-title">Réactivité & Réponse automatique</div>
+        <div class="phase-subtitle">Ne plus jamais rater une demande entrante</div>
+      </div>
+      <div class="phase-price">
+        <div class="phase-price-label">À partir de</div>
+        <div class="phase-price-value">1 500€</div>
+      </div>
+      <div class="phase-toggle">↓</div>
+    </div>
+    <div class="phase-body">
+      <div class="phase-items">
+        <div class="phase-item">
+          <span class="phase-item-icon">🤖</span>
+          <div class="phase-item-title">Agent IA Instagram</div>
+          <div class="phase-item-desc">Répond aux DM 24h/24 — questions, tarifs, infos soins, orientation RDV</div>
+        </div>
+        <div class="phase-item">
+          <span class="phase-item-icon">📅</span>
+          <div class="phase-item-title">Confirmation RDV automatique</div>
+          <div class="phase-item-desc">Confirmation + rappel J-1 par message pour réduire les no-shows</div>
+        </div>
+        <div class="phase-item">
+          <span class="phase-item-icon">📞</span>
+          <div class="phase-item-title">Appels manqués → SMS auto</div>
+          <div class="phase-item-desc">Chaque appel raté génère un SMS avec lien de rappel ou prise de RDV</div>
+        </div>
+        <div class="phase-item">
+          <span class="phase-item-icon">💾</span>
+          <div class="phase-item-title">Base de données clientes</div>
+          <div class="phase-item-desc">Tous les contacts centralisés, historique des échanges, statut de chaque lead</div>
+        </div>
+      </div>
+      <div class="phase-result">
+        <strong>Résultat attendu :</strong> Les assistantes récupèrent ~8h/semaine. Aucune demande sans réponse. Taux de no-show réduit de 20-30%.
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 2 -->
+  <div class="phase phase-2" onclick="togglePhase(this)">
+    <div class="phase-header">
+      <div class="phase-num">02</div>
+      <div class="phase-info">
+        <div class="phase-timing">Semaines 3–5 · Rétention</div>
+        <div class="phase-title">Relances & Fidélisation</div>
+        <div class="phase-subtitle">Récupérer les clientes qui ne reviennent plus</div>
+      </div>
+      <div class="phase-price">
+        <div class="phase-price-label">Extension</div>
+        <div class="phase-price-value">+800€</div>
+      </div>
+      <div class="phase-toggle">↓</div>
+    </div>
+    <div class="phase-body">
+      <div class="phase-items">
+        <div class="phase-item">
+          <span class="phase-item-icon">🔁</span>
+          <div class="phase-item-title">Scénarios de relance auto</div>
+          <div class="phase-item-desc">Messages personnalisés à J+30, J+60, J+90 selon le dernier soin effectué</div>
+        </div>
+        <div class="phase-item">
+          <span class="phase-item-icon">🎯</span>
+          <div class="phase-item-title">Offres de réengagement</div>
+          <div class="phase-item-desc">Proposition ciblée selon le profil cliente — sans paraître générique</div>
+        </div>
+        <div class="phase-item">
+          <span class="phase-item-icon">⭐</span>
+          <div class="phase-item-title">Demande d'avis Google</div>
+          <div class="phase-item-desc">Après chaque séance réussie, demande automatique d'avis en 1 clic</div>
+        </div>
+        <div class="phase-item">
+          <span class="phase-item-icon">📊</span>
+          <div class="phase-item-title">Dashboard de suivi</div>
+          <div class="phase-item-desc">Vue en temps réel sur les clientes inactives, relances en cours, taux de retour</div>
+        </div>
+      </div>
+      <div class="phase-result">
+        <strong>Résultat attendu :</strong> Récupérer 30 à 40% des clientes inactives. À 10 clientes/mois × 500€ de CA moyen = 5 000€/mois récupérés.
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 3 -->
+  <div class="phase phase-3" onclick="togglePhase(this)">
+    <div class="phase-header">
+      <div class="phase-num">03</div>
+      <div class="phase-info">
+        <div class="phase-timing">Mois 2–3 · Intelligence</div>
+        <div class="phase-title">Analyse & Optimisation continue</div>
+        <div class="phase-subtitle">L'infra s'améliore avec le temps</div>
+      </div>
+      <div class="phase-price">
+        <div class="phase-price-label">Maintenance</div>
+        <div class="phase-price-value">200€/mois</div>
+      </div>
+      <div class="phase-toggle">↓</div>
+    </div>
+    <div class="phase-body">
+      <div class="phase-items">
+        <div class="phase-item">
+          <span class="phase-item-icon">📈</span>
+          <div class="phase-item-title">Rapport mensuel automatique</div>
+          <div class="phase-item-desc">Synthèse des KPIs, clientes gagnées/perdues, performances des relances</div>
+        </div>
+        <div class="phase-item">
+          <span class="phase-item-icon">🧠</span>
+          <div class="phase-item-title">Amélioration de l'agent IA</div>
+          <div class="phase-item-desc">Mise à jour des réponses selon les retours, ajout de nouveaux soins, affinages</div>
+        </div>
+        <div class="phase-item">
+          <span class="phase-item-icon">🔔</span>
+          <div class="phase-item-title">Alertes intelligentes</div>
+          <div class="phase-item-desc">Notification quand un lead chaud attend depuis trop longtemps, ou un seuil atteint</div>
+        </div>
+        <div class="phase-item">
+          <span class="phase-item-icon">🔗</span>
+          <div class="phase-item-title">Intégrations supplémentaires</div>
+          <div class="phase-item-desc">Connexion avec votre logiciel de RDV existant si applicable</div>
+        </div>
+      </div>
+      <div class="phase-result">
+        <strong>Résultat attendu :</strong> Un système qui tourne seul. L'équipe ne gère plus que les exceptions. L'IA s'améliore chaque mois.
+      </div>
+    </div>
+  </div>
+
+</div>
+```
+
+  </div>
+
+  <!-- ===== PLATFORM OPTION ===== -->
+
+  <div class="platform-section">
+    <div class="platform-card">
+      <div class="platform-badge">
+        <span>◈</span> Option Premium — À discuter
+      </div>
+      <div class="platform-title">Votre propre plateforme de gestion</div>
+      <div class="platform-desc">
+        Si vous souhaitez aller plus loin : une plateforme sur-mesure qui centralise tout — réservations, clientes, communications, analytics — indépendante des outils tiers. Votre outil, vos données, votre marque.
+      </div>
+      <div class="platform-features">
+        <div class="platform-feat">
+          <span>→</span>
+          <span>Gestion des RDV en ligne avec votre branding — sans passer par Doctolib ou Planity</span>
+        </div>
+        <div class="platform-feat">
+          <span>→</span>
+          <span>Fiche cliente complète : historique des soins, notes, préférences, protocoles en cours</span>
+        </div>
+        <div class="platform-feat">
+          <span>→</span>
+          <span>Tableau de bord propriétaire avec tous vos KPIs en temps réel</span>
+        </div>
+        <div class="platform-feat">
+          <span>→</span>
+          <span>Toutes les automatisations IA branchées dessus — un seul outil pour tout piloter</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CTA ===== -->
+
+  <div class="cta-section">
+    <div class="cta-text">On en parle de vive voix ?</div>
+    <div class="cta-sub">30 minutes pour définir ce qui fait sens pour vous — sans engagement.</div>
+  </div>
+
+  <div class="footer-note">
+    Document préparé par Robin · Consultant IA indépendant · Montpellier<br>
+    Confidentiel — préparé exclusivement pour Dermo Laser Montpellier
+  </div>
+
+</div>
+
+<script>
+  function toggleDetail(id) {
+    const panel = document.getElementById(id);
+    const isVisible = panel.classList.contains('visible');
+    // Close all panels
+    document.querySelectorAll('.detail-panel').forEach(p => p.classList.remove('visible'));
+    // Toggle this one
+    if (!isVisible) panel.classList.add('visible');
+  }
+
+  function togglePhase(el) {
+    el.classList.toggle('open');
+  }
+
+  // Open phase 1 by default
+  document.addEventListener('DOMContentLoaded', () => {
+    const first = document.querySelector('.phase-1');
+    if (first) first.classList.add('open');
+  });
+</script>
+
+</body>
+</html>
